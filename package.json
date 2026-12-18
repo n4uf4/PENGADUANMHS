@@ -16,7 +16,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/n4uf4/PENGADUANMHS/issues"
   },
@@ -26,6 +26,7 @@
     "@vercel/blob": "^2.4.0",
     "better-auth": "^1.6.16",
     "drizzle-orm": "^0.45.2",
+    "lucide-react": "^1.94.0",
     "next": "^16.2.9",
     "pg": "^8.21.0",
     "react": "^19.2.7",
@@ -35,7 +36,7 @@
     "@types/node": "^25.9.2",
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.17",
-    "drizzle-kit": "^0.30.0",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^6.0.3"
   }
 }

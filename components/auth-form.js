@@ -1,0 +1,58 @@
+'use client'
+
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { authClient } from '../lib/auth-client'
+
+export default function AuthForm({ mode }) {
+  const router = useRouter()
+  const isRegister = mode === 'register'
+  const [pending, setPending] = useState(false)
+  const [message, setMessage] = useState('')
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    if (pending) return
+    const form = new FormData(event.currentTarget)
+    const email = String(form.get('email') || '').trim().toLowerCase()
+    const password = String(form.get('password') || '')
+    setPending(true)
+    setMessage('')
+    try {
+      const result = isRegister
+        ? await authClient.signUp.email({
+            email,
+            password,
+            name: String(form.get('name') || '').trim(),
+            nim: String(form.get('nim') || '').trim(),
+            noHp: String(form.get('noHp') || '').trim(),
+          })
+        : await authClient.signIn.email({ email, password })
+      if (result.error) throw new Error('Periksa kembali data yang dimasukkan.')
+      router.push('/dashboard')
+      router.refresh()
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Terjadi kendala. Silakan coba lagi.')
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <form className="auth-form" onSubmit={handleSubmit}>
+      <div className="eyebrow">Ruang Aspirasi Kampus</div>
+      <h2>{isRegister ? 'Daftar sebagai mahasiswa' : 'Selamat datang kembali'}</h2>
+      <p>{isRegister ? 'Buat akun untuk menyampaikan dan memantau laporan.' : 'Masuk untuk melihat perkembangan laporan Anda.'}</p>
+      {message && <div className="form-message" role="alert">{message}</div>}
+      {isRegister && <>
+        <div className="field"><label htmlFor="name">Nama lengkap</label><input id="name" name="name" autoComplete="name" maxLength={120} required /></div>
+        <div className="field"><label htmlFor="nim">NIM</label><input id="nim" name="nim" inputMode="numeric" pattern="[0-9]{9}" maxLength={9} autoComplete="username" required /><small>Masukkan 9 digit nomor induk mahasiswa.</small></div>
+        <div className="field"><label htmlFor="noHp">Nomor HP <span className="muted">(opsional)</span></label><input id="noHp" name="noHp" type="tel" inputMode="numeric" pattern="[0-9]{10,15}" maxLength={15} autoComplete="tel" /></div>
+      </>}
+      <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" maxLength={254} required /></div>
+      <div className="field"><label htmlFor="password">Kata sandi</label><input id="password" name="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} minLength={8} maxLength={128} required />{isRegister && <small>Gunakan minimal 8 karakter.</small>}</div>
+      <button className="button primary" type="submit" disabled={pending}>{pending ? 'Memproses…' : isRegister ? 'Buat akun' : 'Masuk'}</button>
+      <p className="auth-switch">{isRegister ? 'Sudah punya akun?' : 'Belum punya akun?'}{' '}<a href={isRegister ? '/sign-in' : '/sign-up'}>{isRegister ? 'Masuk' : 'Daftar'}</a></p>
+    </form>
+  )
+}
