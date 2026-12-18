@@ -2,6 +2,12 @@
 
 Sistem manajemen pengaduan online untuk memudahkan mahasiswa dalam menyampaikan keluhan/aspirasi kepada kampus dan membantu pihak kampus mengelola laporan secara terstruktur.
 
+## JavaScript deployment (current)
+
+The deployed application is the Next.js 16 App Router JavaScript app. It uses Better Auth with email/password sign-in, Neon PostgreSQL for accounts and reports, and private Vercel Blob storage for evidence attachments. New public accounts always receive the mahasiswa role. The first administrator must sign in as a student and use the server-side `ADMIN_BOOTSTRAP_TOKEN` once; there are no default administrator credentials.
+
+The original PHP files and setup notes below remain in the repository as migration reference only. Vercel runs the Next.js application, not the legacy PHP entry points. Existing PHP accounts are not automatically linked to Better Auth identities.
+
 ## 🎯 Tujuan Proyek
 
 - Mempermudah mahasiswa menyampaikan keluhan atau aspirasi
@@ -13,14 +19,14 @@ Sistem manajemen pengaduan online untuk memudahkan mahasiswa dalam menyampaikan 
 ## ✨ Fitur Utama
 
 ### Mahasiswa
-- ✅ Registrasi dan Login menggunakan NIM
+- ✅ Registrasi email/kata sandi dengan NIM mahasiswa sebagai identitas
 - ✅ Membuat laporan pengaduan
 - ✅ Upload foto bukti kejadian
 - ✅ Laporan anonim (nama tidak ditampilkan)
-- ✅ Laporan privat (hanya admin yang lihat)
+- ✅ Lampiran privat; laporan privat hanya terlihat oleh pemilik dan admin
 - ✅ Lihat riwayat laporan
 - ✅ Lihat status dan tanggapan admin
-- ✅ Edit dan hapus laporan sendiri
+- ✅ Edit/hapus laporan sendiri selama belum diproses
 
 ### Administrator
 - ✅ Login admin
