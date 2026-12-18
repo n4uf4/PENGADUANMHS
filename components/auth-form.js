@@ -14,25 +14,32 @@ export default function AuthForm({ mode }) {
     event.preventDefault()
     if (pending) return
     const form = new FormData(event.currentTarget)
-    const email = String(form.get('email') || '').trim().toLowerCase()
+    const nim = String(form.get('nim') || '').trim()
     const password = String(form.get('password') || '')
     setPending(true)
     setMessage('')
     try {
       const result = isRegister
         ? await authClient.signUp.email({
-            email,
+            email: `nim-${nim}@akun.ruangaspirasi.invalid`,
             password,
             name: String(form.get('name') || '').trim(),
-            nim: String(form.get('nim') || '').trim(),
+            nim,
             noHp: String(form.get('noHp') || '').trim(),
           })
-        : await authClient.signIn.email({ email, password })
+        : await fetch('/api/sign-in', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier: String(form.get('identifier') || '').trim(), password }),
+          }).then(async (response) => {
+            const body = await response.json().catch(() => null)
+            return response.ok ? { data: body } : { error: body }
+          })
       if (result.error) throw new Error('Periksa kembali data yang dimasukkan.')
       router.push('/dashboard')
       router.refresh()
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Terjadi kendala. Silakan coba lagi.')
+    } catch {
+      setMessage('Periksa kembali data yang dimasukkan.')
     } finally {
       setPending(false)
     }
@@ -49,8 +56,9 @@ export default function AuthForm({ mode }) {
         <div className="field"><label htmlFor="nim">NIM</label><input id="nim" name="nim" inputMode="numeric" pattern="[0-9]{9}" maxLength={9} autoComplete="username" required /><small>Masukkan 9 digit nomor induk mahasiswa.</small></div>
         <div className="field"><label htmlFor="noHp">Nomor HP <span className="muted">(opsional)</span></label><input id="noHp" name="noHp" type="tel" inputMode="numeric" pattern="[0-9]{10,15}" maxLength={15} autoComplete="tel" /></div>
       </>}
-      <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" maxLength={254} required /></div>
+      {!isRegister && <div className="field"><label htmlFor="identifier">NIM</label><input id="identifier" name="identifier" autoComplete="username" maxLength={254} required /><small>Admin dapat masuk menggunakan email yang terdaftar.</small></div>}
       <div className="field"><label htmlFor="password">Kata sandi</label><input id="password" name="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} minLength={8} maxLength={128} required />{isRegister && <small>Gunakan minimal 8 karakter.</small>}</div>
+      {isRegister && <p className="muted">Akun mahasiswa masuk dengan NIM. Untuk pemulihan sandi, hubungi admin kampus.</p>}
       <button className="button primary" type="submit" disabled={pending}>{pending ? 'Memproses…' : isRegister ? 'Buat akun' : 'Masuk'}</button>
       <p className="auth-switch">{isRegister ? 'Sudah punya akun?' : 'Belum punya akun?'}{' '}<a href={isRegister ? '/sign-in' : '/sign-up'}>{isRegister ? 'Masuk' : 'Daftar'}</a></p>
     </form>
