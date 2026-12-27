@@ -31,9 +31,9 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
-        $publicReports = Laporan::with(['kategori', 'user'])
+        $publicReports = Laporan::with(['kategori', 'user', 'foto'])
             ->publik()
-            ->latest()
+            ->latest('id_laporan')
             ->limit(6)
             ->get();
 

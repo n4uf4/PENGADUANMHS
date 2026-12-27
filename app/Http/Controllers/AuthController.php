@@ -55,6 +55,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'nim'      => ['required', 'regex:/^[0-9]{9}$/', 'unique:users,nim'],
             'nama'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
             'no_hp'    => ['required', 'regex:/^[0-9]{10,15}$/'],
             'password' => ['required', 'min:6', 'confirmed'], // "confirmed" = harus sama dengan password_confirmation
         ], [
@@ -62,6 +63,9 @@ class AuthController extends Controller
             'nim.regex'          => 'NIM harus terdiri dari 9 digit angka.',
             'nim.unique'         => 'NIM sudah terdaftar!',
             'nama.required'      => 'Nama lengkap wajib diisi.',
+            'email.required'     => 'Email wajib diisi.',
+            'email.email'        => 'Format email tidak valid.',
+            'email.unique'       => 'Email sudah terdaftar!',
             'no_hp.required'     => 'Nomor HP wajib diisi.',
             'no_hp.regex'        => 'Nomor HP harus terdiri dari 10 sampai 15 digit angka.',
             'password.required'  => 'Password wajib diisi.',
@@ -74,6 +78,7 @@ class AuthController extends Controller
         User::create([
             'nim'          => $data['nim'],
             'nama_lengkap' => $data['nama'],
+            'email'        => $data['email'],
             'no_hp'        => $data['no_hp'],
             'password'     => $data['password'],   // di-hash otomatis oleh model User
             'role'         => 'mahasiswa',

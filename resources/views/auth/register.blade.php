@@ -3,9 +3,18 @@
 
 @push('styles')
 <style>
-  body { background-color: #f8f9ff; min-height: max(884px, 100dvh); }
-  .neon-glow { box-shadow: 0 0 20px rgba(0, 209, 102, 0.2); }
-  .input-focused:focus-within { box-shadow: 0 0 0 2px rgba(0,109,50,0.2); }
+  body {
+    background-color: #f8f9ff;
+    min-height: max(884px, 100dvh);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(0, 209, 102, 0.2);
+  }
+
+  .input-focused:focus-within {
+    box-shadow: 0 0 0 2px rgba(0, 109, 50, 0.2);
+  }
 </style>
 @endpush
 
@@ -92,7 +101,7 @@
             pattern="[0-9]{9}"
             maxlength="9"
             value="{{ old('nim') }}"
-            class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30"/>
+            class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30" />
         </div>
       </div>
 
@@ -106,65 +115,81 @@
           <input id="nama" name="nama" type="text" required
             placeholder="Nama sesuai KTM"
             value="{{ old('nama') }}"
-            class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30"/>
+            class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30" />
         </div>
       </div>
 
-      <!-- No HP -->
+      <!-- Email -->
       <div class="space-y-1.5">
-        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1" for="no_hp">Nomor HP</label>
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1"
+          for="email">
+          Email
+        </label>
         <div class="relative group">
           <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">
-            <span class="material-symbols-outlined text-[18px]">phone</span>
+            <span class="material-symbols-outlined text-[18px]">mail</span>
           </div>
-          <input id="no_hp" name="no_hp" type="tel" required
-            placeholder="Contoh: 081234567890"
-            inputmode="numeric"
-            pattern="[0-9]{10,15}"
-            maxlength="15"
-            value="{{ old('no_hp') }}"
-            class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30"/>
+          <input id="email" name="email" type="email" required
+            placeholder="Masukkan alamat email"
+            value="{{ old('email') }}"
+            class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30" />
         </div>
-      </div>
 
-      <!-- Password -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1" for="password">Password</label>
-        <div class="relative group">
-          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">
-            <span class="material-symbols-outlined text-[18px]">lock</span>
+        <!-- No HP -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1" for="no_hp">Nomor HP</label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]">phone</span>
+            </div>
+            <input id="no_hp" name="no_hp" type="tel" required
+              placeholder="Contoh: 081234567890"
+              inputmode="numeric"
+              pattern="[0-9]{10,15}"
+              maxlength="15"
+              value="{{ old('no_hp') }}"
+              class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30" />
           </div>
-          <input id="password" name="password" type="password" required
-            placeholder="Min. 6 karakter"
-            class="w-full pl-11 pr-12 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30"/>
-          <button type="button" id="togglePwd1" class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant/50 hover:text-on-surface transition-colors">
-            <span class="material-symbols-outlined text-[18px]" id="eyeIcon1">visibility</span>
-          </button>
         </div>
-      </div>
 
-      <!-- Konfirmasi Password (name harus password_confirmation agar aturan "confirmed" bekerja) -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1" for="konfirmasi">Konfirmasi Password</label>
-        <div class="relative group">
-          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">
-            <span class="material-symbols-outlined text-[18px]">lock_reset</span>
+        <!-- Password -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1" for="password">Password</label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]">lock</span>
+            </div>
+            <input id="password" name="password" type="password" required
+              placeholder="Min. 6 karakter"
+              class="w-full pl-11 pr-12 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30" />
+            <button type="button" id="togglePwd1" class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant/50 hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" id="eyeIcon1">visibility</span>
+            </button>
           </div>
-          <input id="konfirmasi" name="password_confirmation" type="password" required
-            placeholder="Ulangi password"
-            class="w-full pl-11 pr-12 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30"/>
-          <button type="button" id="togglePwd2" class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant/50 hover:text-on-surface transition-colors">
-            <span class="material-symbols-outlined text-[18px]" id="eyeIcon2">visibility</span>
-          </button>
         </div>
-      </div>
 
-      <!-- Submit -->
-      <button type="submit" id="registerBtn"
-        class="w-full py-4 bg-primary text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 group mt-2">
-        Daftar Sekarang
-        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
-      </button>
+        <!-- Konfirmasi Password (name harus password_confirmation agar aturan "confirmed" bekerja) -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider ml-1" for="konfirmasi">Konfirmasi Password</label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]">lock_reset</span>
+            </div>
+            <input id="konfirmasi" name="password_confirmation" type="password" required
+              placeholder="Ulangi password"
+              class="w-full pl-11 pr-12 py-3.5 bg-surface-container-low border-transparent border-2 rounded-xl focus:bg-surface-container-lowest focus:border-primary focus:ring-0 transition-all font-body placeholder:text-on-surface-variant/30" />
+            <button type="button" id="togglePwd2" class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant/50 hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" id="eyeIcon2">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" id="registerBtn"
+          class="w-full py-4 bg-primary text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 group mt-2">
+          Daftar Sekarang
+          <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
     </form>
 
     <div class="mt-8 pt-6 border-t border-outline-variant/10 text-center">

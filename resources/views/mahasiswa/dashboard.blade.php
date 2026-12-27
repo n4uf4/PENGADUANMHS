@@ -105,9 +105,9 @@
               <span class="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/5 px-2 py-0.5 rounded-full">
                 {{ $r->kategori->nama_kategori ?? 'Umum' }}
               </span>
-              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full {{ $r->badge_class }}">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full {{ $r->admin_badge_class }}">
                 {{ $r->status }}
-              </span>
+            </span>
             </div>
             <h3 class="font-headline font-bold text-lg truncate">{{ $r->judul }}</h3>
             <p class="text-sm text-on-surface-variant mt-1">{{ $r->created_at->format('d M Y, H:i') }}</p>
@@ -178,55 +178,147 @@
     </div>
   </section>
 
-  <!-- Public Community Feed -->
-  <section class="space-y-4 pb-8">
+<!-- Public Community Feed -->
+<section class="space-y-4 pb-8">
+
+    <!-- Header -->
     <div class="flex items-center justify-between gap-4">
-      <div>
-        <h2 class="font-headline text-2xl font-bold">Laporan Komunitas</h2>
-        <p class="text-sm text-on-surface-variant mt-1">Lihat laporan publik dari mahasiswa lain yang tidak ditandai privat.</p>
-      </div>
-      <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/5 px-3 py-1 rounded-full">Publik</span>
+        <div>
+            <h2 class="font-headline text-2xl font-bold">Laporan Komunitas</h2>
+            <p class="text-sm text-on-surface-variant mt-1">
+                Lihat laporan publik dari mahasiswa lain yang tidak ditandai privat.
+            </p>
+        </div>
+
+        <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/5 px-3 py-1 rounded-full">
+            Publik
+        </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      @forelse($publicReports as $p)
-      <article class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 p-5 hover:shadow-md transition-shadow">
-        <div class="flex items-start justify-between gap-3 mb-4">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-primary-container/15 flex items-center justify-center text-primary flex-shrink-0">
-              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">groups</span>
+    <!-- Grid Laporan -->
+    <div class="columns-1 md:columns-2 gap-4">
+
+        @forelse($publicReports as $p)
+
+            @php
+                $jumlahFoto = $p->foto->count();
+                $fotoUtama = $p->foto->first();
+            @endphp
+
+            <article class="break-inside-avoid mb-4 bg-surface-container-lowest rounded-3xl border border-outline-variant/10 overflow-hidden hover:shadow-md transition-all">
+
+                <!-- Foto Bukti -->
+                @if($fotoUtama)
+                    <div class="relative">
+                        <img src="{{ asset('storage/' . $fotoUtama->path_file) }}"
+                             alt="Foto bukti {{ $p->judul }}"
+                             loading="lazy"
+                             class="h-48 w-full object-cover">
+
+                        <!-- Jumlah Foto -->
+                        @if($jumlahFoto > 1)
+                            <span class="absolute bottom-3 right-3 rounded-full bg-black/60 backdrop-blur-sm px-3 py-1 text-xs font-bold text-white flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">photo_library</span>
+                                +{{ $jumlahFoto - 1 }} foto
+                            </span>
+                        @endif
+                    </div>
+                @endif
+
+                <!-- Konten Card -->
+                <div class="p-5 space-y-4">
+
+                    <!-- Kategori, Judul dan Status -->
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl bg-primary-container/15 flex items-center justify-center text-primary flex-shrink-0">
+                                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">
+                                    groups
+                                </span>
+                            </div>
+
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold uppercase tracking-widest text-primary truncate">
+                                    {{ $p->kategori->nama_kategori ?? 'Umum' }}
+                                </p>
+
+                                <h3 class="font-headline text-lg font-bold text-on-surface leading-snug">
+                                    {{ $p->judul }}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-full flex-shrink-0 {{ $p->admin_badge_class }}">
+                        {{ $p->status }}
+                        </span>
+                    </div>
+
+                    <!-- Isi Laporan -->
+                    <p class="text-sm text-on-surface-variant leading-relaxed">
+                        {{ \Illuminate\Support\Str::limit($p->isi_laporan, 110) }}
+                    </p>
+
+                    <!-- Informasi Pelapor -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant">
+
+                        @if($p->anonim === 'Ya')
+                            <span class="bg-surface-container-highest px-2 py-1 rounded-full font-bold uppercase">
+                                Anonim
+                            </span>
+                        @else
+                            <span class="bg-surface-container-highest px-2 py-1 rounded-full font-bold">
+                                {{ $p->nama_pelapor }}
+                            </span>
+                        @endif
+
+                        <span>
+                            {{ $p->created_at->format('d M Y, H:i') }}
+                        </span>
+                    </div>
+
+                    <!-- Tombol Detail -->
+                    <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant/10">
+                        <span class="text-xs text-on-surface-variant">
+                            Laporan publik
+                        </span>
+
+                        <a href="{{ route('mahasiswa.laporan.show', $p->id_laporan) }}"
+                           class="text-primary text-sm font-bold hover:underline flex items-center gap-1">
+
+                            Lihat detail
+
+                            <span class="material-symbols-outlined text-sm">
+                                arrow_forward
+                            </span>
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+
+        @empty
+
+            <!-- Empty State -->
+            <div class="[column-span:all] bg-surface-container-lowest rounded-3xl border border-outline-variant/10 p-10 text-center text-on-surface-variant">
+
+                <span class="material-symbols-outlined text-5xl block mb-3 opacity-20">
+                    forum
+                </span>
+
+                <p class="font-medium">
+                    Belum ada laporan publik yang bisa dilihat.
+                </p>
+
+                <p class="text-sm mt-1">
+                    Saat mahasiswa lain membuat laporan non-privat,
+                    laporan tersebut akan tampil di sini.
+                </p>
+
             </div>
-            <div class="min-w-0">
-              <p class="text-xs font-bold uppercase tracking-widest text-primary truncate">{{ $p->kategori->nama_kategori ?? 'Umum' }}</p>
-              <h3 class="font-headline text-lg font-bold text-on-surface truncate">{{ $p->judul }}</h3>
-            </div>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-full {{ $p->badge_class }}">
-            {{ $p->status }}
-          </span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant mb-4">
-          <span class="bg-surface-container-highest px-2 py-1 rounded-full font-bold">{{ $p->nama_pelapor }}</span>
-          <span>{{ $p->created_at->format('d M Y, H:i') }}</span>
-          @if($p->anonim === 'Ya')
-          <span class="bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded-full font-bold uppercase">Anonim</span>
-          @endif
-        </div>
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs text-on-surface-variant">Laporan publik</span>
-          <a href="{{ route('mahasiswa.laporan.show', $p->id_laporan) }}" class="text-primary text-sm font-bold hover:underline flex items-center gap-1">
-            Lihat detail <span class="material-symbols-outlined text-sm">arrow_forward</span>
-          </a>
-        </div>
-      </article>
-      @empty
-      <div class="md:col-span-2 bg-surface-container-lowest rounded-3xl border border-outline-variant/10 p-10 text-center text-on-surface-variant">
-        <span class="material-symbols-outlined text-5xl block mb-3 opacity-20">forum</span>
-        <p class="font-medium">Belum ada laporan publik yang bisa dilihat.</p>
-        <p class="text-sm mt-1">Saat mahasiswa lain membuat laporan non-privat, laporan tersebut akan tampil di sini.</p>
-      </div>
-      @endforelse
+
+        @endforelse
+
     </div>
-  </section>
+</section>
 </main>
 @endsection

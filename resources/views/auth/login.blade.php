@@ -3,11 +3,15 @@
 
 @push('styles')
 <style>
-  body { background-color: #f8f9ff; overflow: hidden; }
+  html, body { min-height: 100%; }
+  body {
+    background-color: #f8f9ff;
+    overflow-x: hidden;   /* cegah scroll horizontal saja */
+    overflow-y: auto;     /* scroll vertikal boleh */
+  }
   .neon-glow { box-shadow: 0 0 20px rgba(0, 209, 102, 0.2); }
   .asymmetric-shape { clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%); }
   .input-focused:focus-within .neon-glow { box-shadow: 0 0 28px rgba(0,109,50,0.25); }
-  body { min-height: max(884px, 100dvh); }
 </style>
 @endpush
 
@@ -114,7 +118,7 @@
       <div class="space-y-2">
         <div class="flex justify-between items-center px-1">
           <label class="block text-sm font-semibold text-on-surface-variant font-label" for="password">Kata Sandi</label>
-          <a class="text-xs font-medium text-primary hover:underline" href="#">Lupa Sandi?</a>
+          <a class="text-xs font-medium text-primary hover:underline" href="{{ route('password.request') }}">Lupa sandi?</a>
         </div>
         <div class="relative group">
           <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant/50 group-focus-within:text-primary transition-colors">

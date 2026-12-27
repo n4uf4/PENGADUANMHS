@@ -91,6 +91,286 @@
     </div>
   </section>
 
+
+<section class="mt-10">
+    {{-- Header --}}
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+            <h2 class="font-headline text-2xl font-bold text-on-background">
+                Statistik Aduan
+            </h2>
+            <p class="text-sm text-on-surface-variant mt-1">
+                Ringkasan data seluruh laporan, termasuk yang diarsipkan.
+            </p>
+        </div>
+        <span class="text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-sm align-middle">analytics</span>
+            Data statistik laporan
+        </span>
+    </div>
+
+    {{-- Insight Bento --}}
+    <div class="bento-grid grid grid-cols-12 gap-4 mb-6">
+
+        {{-- Kategori Teratas --}}
+        <div class="col-span-12 md:col-span-6 bg-surface-container-lowest
+                    p-6 sm:p-8 rounded-2xl border border-outline-variant/10
+                    hover:shadow-lg transition-all duration-300
+                    flex flex-col justify-between min-h-44">
+
+            <div class="w-12 h-12 bg-primary/10 rounded-xl
+                        flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-2xl"
+                      style="font-variation-settings:'FILL' 1">
+                    category
+                </span>
+            </div>
+
+            <div class="mt-6">
+                <p class="text-on-surface-variant text-xs uppercase
+                          tracking-widest font-semibold">
+                    Kategori Paling Banyak Dilaporkan
+                </p>
+
+                <h3 class="font-headline text-2xl sm:text-3xl font-extrabold
+                           text-on-background mt-2">
+                    {{ ($kategoriTop && $kategoriTop->total > 0)
+                        ? $kategoriTop->nama : '-' }}
+                </h3>
+
+                <p class="text-sm text-on-surface-variant mt-1">
+                    {{ $kategoriTop->total ?? 0 }} laporan
+                </p>
+            </div>
+        </div>
+
+        {{-- Bulan Teratas --}}
+        <div class="col-span-12 md:col-span-6 bg-surface-container-low
+                    p-6 sm:p-8 rounded-2xl border border-outline-variant/10
+                    hover:shadow-lg transition-all duration-300
+                    flex flex-col justify-between min-h-44">
+
+            <div class="w-12 h-12 bg-secondary/10 rounded-xl
+                        flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-2xl"
+                      style="font-variation-settings:'FILL' 1">
+                    calendar_month
+                </span>
+            </div>
+
+            <div class="mt-6">
+                <p class="text-on-surface-variant text-xs uppercase
+                          tracking-widest font-semibold">
+                    Bulan dengan Aduan Terbanyak
+                </p>
+
+                <h3 class="font-headline text-2xl sm:text-3xl font-extrabold
+                           text-on-background mt-2">
+                    {{ $bulanTop['label'] ?? '-' }}
+                </h3>
+
+                <p class="text-sm text-on-surface-variant mt-1">
+                    {{ $bulanTop['total'] ?? 0 }} laporan
+                    <span class="opacity-70">(12 bulan terakhir)</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-4">
+
+        {{-- Grafik Kategori --}}
+        <div class="col-span-12 lg:col-span-6
+                    bg-surface-container-lowest p-5 sm:p-6
+                    rounded-2xl border border-outline-variant/10
+                    hover:shadow-lg transition-all duration-300">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 bg-primary/10 rounded-xl
+                            flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                </div>
+                <div>
+                    <h3 class="font-headline font-bold text-on-background">
+                        Laporan per Kategori
+                    </h3>
+                    <p class="text-xs text-on-surface-variant">
+                        Distribusi laporan berdasarkan kategori
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative h-64">
+                <canvas id="chartKategori"></canvas>
+            </div>
+        </div>
+
+        {{-- Grafik Bulanan --}}
+        <div class="col-span-12 lg:col-span-6
+                    bg-surface-container-lowest p-5 sm:p-6
+                    rounded-2xl border border-outline-variant/10
+                    hover:shadow-lg transition-all duration-300">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 bg-secondary/10 rounded-xl
+                            flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined">show_chart</span>
+                </div>
+                <div>
+                    <h3 class="font-headline font-bold text-on-background">
+                        Laporan per Bulan
+                    </h3>
+                    <p class="text-xs text-on-surface-variant">
+                        Tren laporan selama 12 bulan terakhir
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative h-64">
+                <canvas id="chartBulan"></canvas>
+            </div>
+        </div>
+
+        {{-- Grafik Status --}}
+        <div class="col-span-12
+                    bg-surface-container-lowest p-5 sm:p-6
+                    rounded-2xl border border-outline-variant/10
+                    hover:shadow-lg transition-all duration-300">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 bg-primary/10 rounded-xl
+                            flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">donut_small</span>
+                </div>
+                <div>
+                    <h3 class="font-headline font-bold text-on-background">
+                        Komposisi Status Laporan
+                    </h3>
+                    <p class="text-xs text-on-surface-variant">
+                        Perbandingan laporan berdasarkan status penanganan
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative h-64 max-w-md mx-auto">
+                <canvas id="chartStatus"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- Chart.js --}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+    const hijau = '#0f6b3f';
+    const hijauMuda = '#14a05d';
+
+    // Grafik Kategori
+    new Chart(document.getElementById('chartKategori'), {
+        type: 'bar',
+        data: {
+            labels: @json($perKategori->pluck('nama')),
+            datasets: [{
+                label: 'Laporan',
+                data: @json($perKategori->pluck('total')),
+                backgroundColor: hijauMuda,
+                borderRadius: 8,
+                barThickness: 22
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                },
+                y: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // Grafik Bulanan
+    new Chart(document.getElementById('chartBulan'), {
+        type: 'line',
+        data: {
+            labels: @json($labelBulan),
+            datasets: [{
+                label: 'Laporan',
+                data: @json($dataBulan),
+                borderColor: hijau,
+                backgroundColor: 'rgba(20,160,93,.12)',
+                fill: true,
+                tension: .35,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: hijau,
+                borderWidth: 2
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // Grafik Status
+    new Chart(document.getElementById('chartStatus'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Menunggu', 'Diproses', 'Selesai'],
+            datasets: [{
+                data: [
+                    {{ (int) ($perStatus['Menunggu'] ?? 0) }},
+                    {{ (int) ($perStatus['Diproses'] ?? 0) }},
+                    {{ (int) ($perStatus['Selesai'] ?? 0) }}
+                ],
+                backgroundColor: [
+                    '#f90036',
+                    '#005cd4',
+                    '#00bb61'
+                ],
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20
+                    }
+                }
+            }
+        }
+    });
+</script>
+
   <!-- Recent Reports -->
   <div class="grid grid-cols-12 gap-8">
     <div class="col-span-12 lg:col-span-8 space-y-6">

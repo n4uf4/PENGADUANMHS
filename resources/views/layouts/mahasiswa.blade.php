@@ -33,10 +33,13 @@
       </button>
       <form method="POST" action="{{ route('logout') }}">
         @csrf
-        <button type="submit" title="Keluar"
+      <a href="{{ route('profil.edit') }}" title="Profil"
           class="w-10 h-10 rounded-full bg-primary-container/20 border-2 border-primary/20 flex items-center justify-center hover:bg-primary-container/30 transition-colors">
-          <span class="material-symbols-outlined text-primary text-lg">person</span>
-        </button>
+
+          <span class="material-symbols-outlined text-primary text-lg">
+              person
+          </span>
+      </a>
       </form>
     </div>
   </div>
