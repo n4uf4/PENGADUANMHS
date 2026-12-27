@@ -74,7 +74,7 @@ Proyek ini dikembangkan sebagai tugas mata kuliah oleh Kelompok 2, Program Studi
 
 | Halaman Pembuka / Login | Dashboard Mahasiswa |
 |---|---|
-| ![Login](docs/img/login.png) | ![Dashboard Mahasiswa](docs/img/dashboard-mahasiswa.png) |
+| ![Login](docs/img/login.png) | ![Dashboard Mahasiswa](docs/img/dashboard-mahasiswa.jpeg) |
 
 | Buat Laporan | Laporan Komunitas |
 |---|---|
@@ -82,7 +82,7 @@ Proyek ini dikembangkan sebagai tugas mata kuliah oleh Kelompok 2, Program Studi
 
 | Dashboard Admin | Detail Laporan (Admin) |
 |---|---|
-| ![Dashboard Admin](docs/img/dashboard-admin.png) | ![Detail Admin](docs/img/detail-admin.png) |
+| ![Dashboard Admin](docs/img/dashboard-admin.jpeg) | ![Detail Admin](docs/img/detail-admin.png) |
 
 ---
 
